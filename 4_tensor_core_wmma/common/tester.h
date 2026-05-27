@@ -11,7 +11,7 @@
 #include "cuda_timer.h"
 #include "matrix.h"
 
-__global__ void transpose_naive(half *input, half *output, const int M, const int N)
+static __global__ void transpose_naive(half *input, half *output, const int M, const int N)
 {
     int x = blockIdx.x * blockDim.x + threadIdx.x;
     int y = blockIdx.y * blockDim.y + threadIdx.y;

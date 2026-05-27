@@ -48,9 +48,11 @@ void hgemm_wmma_m16n16k16_naive(half *A, half *B, half *C, int M, int N, int K)
     hgemm_wmma_m16n16k16_naive_kernel<WMMA_M, WMMA_N, WMMA_K><<<grid, block>>>(A, B, C, M, N, K);
 }
 
+#ifndef HGEMM_BENCHMARK_ONLY
 int main(int argc, char *argv[])
 {
     Tester tester(512, 2048, 1024, 1, 10, 100, true);
     tester.evaluate(hgemm_wmma_m16n16k16_naive, "hgemm_wmma_m16n16k16_naive");
     return 0;
 }
+#endif

@@ -25,3 +25,16 @@ target_link_libraries(hgemm_v4_wmma_m16n16k16_mma4x2_warp2x4_dbuf_async_kernel P
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     target_compile_options(hgemm_v4_wmma_m16n16k16_mma4x2_warp2x4_dbuf_async_kernel PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-G>)
 endif()
+
+add_executable(benchmark_wmma_versions
+    benchmark_wmma_versions.cu
+    hgemm_v1_wmma_m16n16k16_naive_kernel.cu
+    hgemm_v2_wmma_m16n16k16_mma4x2_kernel.cu
+    hgemm_v3_wmma_m16n16k16_mma4x2_warp2x4_kernel.cu
+    hgemm_v4_wmma_m16n16k16_mma4x2_warp2x4_dbuf_async_kernel.cu
+)
+target_compile_definitions(benchmark_wmma_versions PRIVATE HGEMM_BENCHMARK_ONLY)
+target_link_libraries(benchmark_wmma_versions PRIVATE CUDA::cudart ${CUDA_cublas_LIBRARY})
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    target_compile_options(benchmark_wmma_versions PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-G>)
+endif()

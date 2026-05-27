@@ -212,9 +212,11 @@ void hgemm_wmma_m16n16k16_mma4x2_warp2x4_dbuf_async(half *A, half *B, half *C, i
     hgemm_wmma_m16n16k16_mma4x2_warp2x4_dbuf_async_kernel<WMMA_M, WMMA_N, WMMA_K, WMMA_TILE_M, WMMA_TILE_N, WARP_TILE_M, WARP_TILE_N, 8><<<grid, block>>>(A, B, C, M, N, K);
 }
 
+#ifndef HGEMM_BENCHMARK_ONLY
 int main(int argc, char *argv[])
 {
     Tester tester(512, 2048, 1024, 1, 10, 100, true);
     tester.evaluate(hgemm_wmma_m16n16k16_mma4x2_warp2x4_dbuf_async, "hgemm_wmma_m16n16k16_mma4x2_warp2x4_dbuf_async");
     return 0;
 }
+#endif
